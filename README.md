@@ -67,7 +67,6 @@ See [docs/fly-sprites.md](docs/fly-sprites.md) for the details and what was meas
 | `ci/github-actions.yml` | The workflow to copy into the Flutter repository (tested) |
 | `ci/gitlab-ci.yml` | The same trigger for GitLab CI (reference only, not tested) |
 | `example/app/` | **The sample Flutter app** (a counter). Pull requests that change it get a demo video |
-| `example/demo_app.dart` | A finished scenario for the sample app, for reference (the server does not use it) |
 | `.github/workflows/mr-video.yml` | Runs the automation on this repository, for pull requests that touch `example/app/` |
 | `docs/setup.md` | **Everything from scratch**: accounts, tokens, Sprite, connectors, the CI trigger and the tests |
 | `docs/fly-sprites.md` | What the project uses from Sprites |
