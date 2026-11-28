@@ -1,0 +1,28 @@
+# REFERENCE ONLY, NOT TESTED. Read docs/limits-and-lessons.md ("GitLab") first.
+#
+# This job sends the same trigger as ci/github-actions.yml: one request that wakes the Sprite,
+# then it leaves. It is a single short job on purpose: a pipeline that waits for the Sprite is
+# billed for the waiting.
+#
+# What is missing for GitLab to work end to end: the server reads the merge request and posts
+# the comment through the GitHub connector. For GitLab you would add a Custom API connector for
+# gitlab.com (the token stays in the Fly gateway) and a GitLab branch in server/server.mjs. On
+# GitLab the video can be uploaded with the official project uploads API, so no attachment
+# workaround is needed.
+#
+# Variables to set under Settings > CI/CD > Variables (masked): SPRITE_URL and SPRITE_SECRET.
+
+wake-sprite:
+  stage: .pre
+  image: alpine:3.20
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  timeout: 2 minutes
+  before_script:
+    - apk add --no-cache curl jq
+  script:
+    - |
+      curl --fail-with-body -sS --max-time 30 -X POST "$SPRITE_URL/jobs" \
+        -H "X-Webhook-Secret: $SPRITE_SECRET" -H "Content-Type: application/json" \
+        -d "$(jq -n --arg repo "$CI_PROJECT_PATH" --argjson number "$CI_MERGE_REQUEST_IID" --arg sha "$CI_COMMIT_SHA" \
+              '{repo: $repo, number: $number, sha: $sha}')"
