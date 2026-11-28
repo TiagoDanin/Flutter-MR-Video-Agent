@@ -12,4 +12,11 @@ class SampleCounterApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Sample Counter',
-      theme: Th
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1E88E5)),
+        useMaterial3: true,
+      ),
+      home: const CounterScreen(),
+    );
+  }
+}

@@ -1,5 +1,5 @@
 name: flutter_mr_demo
-description: "A new Flutter project."
+description: "The sample app that pull requests against Flutter MR Video Agent change."
 publish_to: 'none'
 version: 0.1.0+1
 
