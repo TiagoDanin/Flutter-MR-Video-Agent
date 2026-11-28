@@ -10,14 +10,14 @@ import http from "node:http";
 
 import { createStatus } from "../status/index.mjs";
 import { gateway } from "./github.mjs";
-import { CLAUDE_TOKEN, CONFIG, EFFORT, HOME, MODEL, SECRET } from "./config.mjs";
+import { CONFIG, claudeToken, EFFORT, HOME, MODEL, SECRET } from "./config.mjs";
 import { flags, jobs, queue } from "./store.mjs";
 import { enqueue, isBusy } from "./worker.mjs";
 
 const status = createStatus({
   home: HOME,
   config: CONFIG,
-  claudeToken: CLAUDE_TOKEN,
+  claudeToken,
   model: MODEL,
   effort: EFFORT,
   jobs,

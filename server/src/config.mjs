@@ -26,7 +26,8 @@ export const CONFIG = JSON.parse(readFileSync(join(ROOT, "config.json"), "utf8")
 // The Claude Code token stays in this process and goes only to `claude`,
 // never to flutter test nor to anything else that runs the pull request's code.
 const TOKEN_FILE = join(ROOT, "claude_token");
-export const CLAUDE_TOKEN = existsSync(TOKEN_FILE) ? readFileSync(TOKEN_FILE, "utf8").trim() : "";
+// Read on every use, so a token written after the server started works without a restart.
+export const claudeToken = () => (existsSync(TOKEN_FILE) ? readFileSync(TOKEN_FILE, "utf8").trim() : "");
 
 // Always Sonnet 5.5 at low effort. Never Opus: a job that reports an Opus model fails.
 export const MODEL = "claude-sonnet-5-5";

@@ -6,7 +6,7 @@ import { join } from "node:path";
 
 import { run } from "./util.mjs";
 
-export function createChecks({ home, config, claudeToken, model, effort, gateway }) {
+export function createChecks({ home, config, claudeToken: getToken, model, effort, gateway }) {
   async function tools() {
     const wanted = [
       ["ffmpeg", "ffmpeg", ["-version"], /version (\S+)/],
@@ -25,11 +25,11 @@ export function createChecks({ home, config, claudeToken, model, effort, gateway
 
   // A tiny real call to Claude Code. This is the only check that costs money, so the caller caches it for an hour.
   async function claude() {
-    if (!claudeToken) return { state: "fail", detail: "no token on the Sprite" };
+    if (!getToken()) return { state: "fail", detail: "no token on the Sprite" };
     const r = await run(
       "claude",
       ["-p", "Reply with the single word: ok", "--model", model, "--effort", effort, "--no-session-persistence", "--output-format", "json"],
-      { timeoutMs: 90_000, env: { ...process.env, CLAUDE_CODE_OAUTH_TOKEN: claudeToken }, cwd: tmpdir() },
+      { timeoutMs: 90_000, env: { ...process.env, CLAUDE_CODE_OAUTH_TOKEN: getToken() }, cwd: tmpdir() },
     );
     let report = null;
     try {
@@ -123,7 +123,7 @@ export function createChecks({ home, config, claudeToken, model, effort, gateway
     return [
       { name: "Webhook secret", state: "ok", detail: "set" },
       { name: "Configuration", state: config.connectionId && config.uploadBase && repos ? "ok" : "fail", detail: repos ? `${repos} repositories allowed` : "no repositories allowed" },
-      { name: "Claude Code token", state: claudeToken ? "ok" : "fail", detail: claudeToken ? "present (never shown)" : "missing" },
+      { name: "Claude Code token", state: getToken() ? "ok" : "fail", detail: getToken() ? "present (never shown)" : "missing" },
     ];
   }
 

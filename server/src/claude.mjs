@@ -1,7 +1,7 @@
 // One run of Claude Code on the app folder, and what the server checks in its answer.
 import { join } from "node:path";
 
-import { CLAUDE_TIMEOUT_MS, CLAUDE_TOKEN, EFFORT, HOME, MODEL, ROOT } from "./config.mjs";
+import { CLAUDE_TIMEOUT_MS, claudeToken, EFFORT, HOME, MODEL, ROOT } from "./config.mjs";
 import { sh } from "./shell.mjs";
 
 // The last JSON line of `--output-format json` output, or null.
@@ -30,7 +30,7 @@ export async function askClaude(job, appDir, prompt) {
     {
       cwd: appDir,
       timeoutMs: CLAUDE_TIMEOUT_MS,
-      env: { ...process.env, CLAUDE_CODE_OAUTH_TOKEN: CLAUDE_TOKEN, ANTHROPIC_MODEL: MODEL },
+      env: { ...process.env, CLAUDE_CODE_OAUTH_TOKEN: claudeToken(), ANTHROPIC_MODEL: MODEL },
     },
   );
 
