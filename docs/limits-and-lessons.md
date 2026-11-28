@@ -29,6 +29,9 @@ The first version of the workflow waited for the Sprite to finish, downloaded th
 | Text as squares | `flutter test` uses the Ahem font by default | The runner loads Roboto and MaterialIcons from the SDK and the app's own fonts |
 | `claude exited with code 1` | The Claude subscription's 5-hour limit | Wait for the reset. The server now reports the message Claude sends instead of carrying on |
 | Comment said `A ?s video` | The Action runner had no `ffprobe` | The server measures the duration and the comment no longer needs it |
+| `claude exited with code 1: Not logged in` on a new Sprite | The server read `~/mrvideo/claude_token` once, at startup, and was started before the file existed | The token is read on every use, so writing it later works without a restart |
+| 3 failed attempts, `MissingPluginException` | The scenario did not fake a plugin that has no test implementation (audio) | The skill has a "When the test fails" table and the skeleton carries the audio and `SharedPreferences` fakes, commented |
+| `claude setup-token` printed a URL and quit | It needs an interactive terminal | Run it in your own terminal. To do it from a script, run it inside a pseudo-terminal at least 300 columns wide: at 80 columns the token wraps and is saved cut at 79 characters (401 on first use) |
 | `sprite file push -r` made `\home\sprite\...` files | The CLI treated the path as a file name | Push a tarball and extract it inside the Sprite |
 | Two sed/regex patches broke JSON | The translation files have mixed CRLF and LF line endings, and an anchor swallowed a line break | Insert text by single-line anchors, then parse the JSON to validate |
 

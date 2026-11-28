@@ -76,8 +76,8 @@ See [docs/fly-sprites.md](docs/fly-sprites.md) for the details and what was meas
 ## Measured
 
 - GitHub Action: **3 to 5 s** per run. The first design waited for the Sprite and took 84 to 89 s.
-- Sprite job: 76 to 106 s for a 23 to 26 s video, one attempt each time.
-- Model cost: about US$ 0.17 to 0.20 per job (Sonnet 5.5, low effort). The model is pinned, and a job that reports an Opus model fails.
+- Sprite job: 76 to 106 s for a 23 to 26 s video when the first attempt passed. A job that needs retries takes a few minutes.
+- Model cost: US$ 0.18 to 0.55 per job on a fresh Sprite with no example scenarios (Sonnet 5.5, low effort), 1 to 3 attempts, about US$ 0.40 on average over 6 pull requests in 4 apps. One run of an app that uses an audio plugin failed all 3 attempts (US$ 0.38) before the skill had the plugin-fake guide. The model is pinned, and a job that reports an Opus model fails.
 - Upload: a 1.9 MB video in one request (the gateway accepts up to 8 MB).
 - The same pipeline produced videos for four different Flutter apps.
 

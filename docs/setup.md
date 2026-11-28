@@ -55,7 +55,7 @@ sprite exec -o MYORG -s mr-video -- bash /home/sprite/mrvideo/bootstrap.sh
 | Secret | Where it lives | How to get it |
 |---|---|---|
 | Webhook secret | Sprite file `~/mrvideo/secret` (mode 600) and the repository secret `SPRITE_SECRET` | Any random string: `openssl rand -hex 32` or `[Convert]::ToHexString((1..32 \| % {Get-Random -Max 256}))` |
-| Claude Code token | Sprite file `~/mrvideo/claude_token` (mode 600) | `claude setup-token` on your machine; it opens the browser and prints a one-year token. It uses your subscription |
+| Claude Code token | Sprite file `~/mrvideo/claude_token` (mode 600) | `claude setup-token` in your own terminal (it needs an interactive terminal); it opens the browser and prints a one-year token. It uses your subscription |
 | GitHub OAuth | Inside the Fly connector (never on the Sprite) | Step 4 |
 | GitHub personal access token | Inside the Fly Custom API connector (never on the Sprite) | Step 4. Classic token, scope `repo`, 30 days |
 
