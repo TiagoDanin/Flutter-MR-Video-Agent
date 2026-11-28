@@ -34,20 +34,19 @@ The Sprite used here had 8 CPUs, about 16 GB of RAM, a 99 GB disk, Node 24 and C
 `sprite file push -r` created files with backslashes in their names instead of folders. Push a tarball and extract it inside the Sprite:
 
 ```powershell
-tar -czf $env:TEMP\skill.tgz -C skills flutter-mr-video          # run from the repository root
-sprite file push -o MYORG -s mr-video -p $env:TEMP\skill.tgz mr-video:/home/sprite/skill.tgz
-sprite exec -o MYORG -s mr-video -- bash -c 'mkdir -p /home/sprite/skills /home/sprite/examples /home/sprite/mrvideo && tar -xzf /home/sprite/skill.tgz -C /home/sprite/skills && rm /home/sprite/skill.tgz'
-sprite file push -o MYORG -s mr-video -p server\server.mjs   mr-video:/home/sprite/mrvideo/server.mjs
-sprite file push -o MYORG -s mr-video -p server\status.mjs   mr-video:/home/sprite/mrvideo/status.mjs
-sprite file push -o MYORG -s mr-video -p server\bootstrap.sh mr-video:/home/sprite/bootstrap.sh
-sprite file push -o MYORG -s mr-video -p examples\pure_engine_demo_app.dart mr-video:/home/sprite/examples/pure_engine_demo_app.dart
-# repeat the last line for the other two files in examples/
+# run from the repository root
+tar -czf $env:TEMP\skill.tgz  -C skills flutter-mr-video
+tar -czf $env:TEMP\server.tgz --exclude=test -C server .
+sprite file push -o MYORG -s mr-video -p $env:TEMP\skill.tgz  mr-video:/home/sprite/skill.tgz
+sprite file push -o MYORG -s mr-video -p $env:TEMP\server.tgz mr-video:/home/sprite/server.tgz
+sprite file push -o MYORG -s mr-video -p example\demo_app.dart mr-video:/home/sprite/examples/demo_app.dart
+sprite exec -o MYORG -s mr-video -- bash -c 'cd /home/sprite && mkdir -p skills examples mrvideo && tar -xzf skill.tgz -C skills && tar -xzf server.tgz -C mrvideo && rm skill.tgz server.tgz'
 ```
 
 Install ffmpeg and Flutter (a long command: keep it in the foreground, because the open connection keeps the Sprite awake):
 
 ```powershell
-sprite exec -o MYORG -s mr-video -- bash /home/sprite/bootstrap.sh
+sprite exec -o MYORG -s mr-video -- bash /home/sprite/mrvideo/bootstrap.sh
 ```
 
 `bootstrap.sh` installs ffmpeg and Flutter 3.41.1. Other Flutter versions are installed on demand: the server reads `.fvmrc` from the pull request and installs that version under `~/sdk/` the first time it is needed (about 1 GB, then cached on the Sprite's disk).

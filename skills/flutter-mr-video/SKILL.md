@@ -50,10 +50,10 @@ Authors and change: `git log BASE..HEAD`. In CI, pass `--base` with the MR's bas
 
 ## What is per app
 
-`init` copies these into the app's `tool/demo_video/`:
+`init` copies these from `skills/flutter-mr-video/templates/` into the app's `tool/demo_video/`:
 
-- `demo_director.dart`, `demo_stage.dart`, `demo_runner.dart`, `demo_logo.dart`: generic, overwritten on every `init`.
-- `demo_app.dart`: **the only file the agent edits.** `init` creates it only if it does not exist.
+- `demo_director.dart`, `demo_stage.dart`, `demo_runner.dart` and `demo_logo.dart` (the PNG or the SVG variant, `demo_logo_png.dart` or `demo_logo_svg.dart`): generic, overwritten on every `init`.
+- `demo_app.dart`, written from the skeleton `demo_app.dart.tmpl`: **the only file the agent edits.** `init` creates it only if it does not exist.
 
 In `demo_app.dart`:
 
@@ -64,7 +64,7 @@ In `demo_app.dart`:
 5. `scenario()`: the script (`caption`, `moveCamera(focusOn:, scale:)`, `tap`, `longPress`, `swipe`, `typeText`, `wait`). Every gesture records its time for the sound.
 6. `brand` and `brandDark`: the brand colors.
 
-Three finished examples, one per pattern, are in `examples/` of the repository (and in `~/examples` on the Sprite).
+The skeleton `templates/demo_app.dart.tmpl` shows where each of these goes. `waitReady()` is optional and does nothing by default.
 
 ## Steps for one MR
 
@@ -80,13 +80,13 @@ Three finished examples, one per pattern, are in `examples/` of the repository (
 
 - Fonts: the runner loads Roboto and MaterialIcons from the SDK (`$FLUTTER_ROOT/bin/cache/artifacts/material_fonts`) and the fonts declared in the app's `pubspec`. Package fonts and `google_fonts` are not loaded: if squares show up, download the `.ttf` and declare it under `flutter: fonts:` or register it in `setUp()`.
 - `showDialog` opens on the root Navigator. If the stage is placed outside the MaterialApp `builder`, the dialog disappears from the video (the test passes but the viewer sees nothing). Always use `wrap` with `builder` and `home`, and check in the frames that the dialog shows.
-- A plugin with no test implementation throws `MissingPluginException`. Swap the platform for a fake in `setUp()` (example: `audioplayers`, see `examples/plugin_fakes_demo_app.dart`).
+- A plugin with no test implementation throws `MissingPluginException`. Swap the platform for a fake in `setUp()` (for example `audioplayers`: a silent fake of the platform interface).
 - Real IO (reading a file, loading a translation) hangs on the fake clock. Use `tester.runAsync`.
 - `find.text(...)` can match more than one widget (a title and a menu item). Use `.last` or another finder.
 - A screen that fetches data from the network needs fixed data. No backend.
 - `flutter test` may run `pub get` and touch `pubspec.lock`. Check `git status` before committing.
 - Plugin audio is silent in the test. The video's sound is the track plus tap and swipe sounds, never the app's own sound.
-- A screen with a ViewModel and Provider can be mounted with a fake that `implements` the ViewModel (see `examples/viewmodel_fake_demo_app.dart`). Widgets that depend on a pure engine can use the real engine (see `examples/pure_engine_demo_app.dart`).
+- A screen with a ViewModel and Provider can be mounted with a fake that `implements` the ViewModel. Widgets that depend on a pure engine can use the real engine.
 
 ## Limits
 

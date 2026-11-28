@@ -1,0 +1,32 @@
+name: MR video
+
+# When a pull request that changes the sample app is opened or updated, wake the Sprite and leave.
+# The Sprite reads the pull request through the GitHub connector, records the video and comments
+# on the pull request by itself. This job does not wait for it, so the pipeline costs a few seconds.
+# (A copy of ci/github-actions.yml, limited to the paths of the sample app.)
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "example/app/**"
+
+permissions: {}
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    # Fork PRs get no secrets, and running outside code in the Sprite is not the goal.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - name: Wake the Sprite
+        env:
+          SPRITE_URL: ${{ secrets.SPRITE_URL }}
+          SPRITE_SECRET: ${{ secrets.SPRITE_SECRET }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          curl --fail-with-body -sS --max-time 30 -X POST "$SPRITE_URL/jobs" \
+            -H "X-Webhook-Secret: $SPRITE_SECRET" -H "Content-Type: application/json" \
+            -d "$(jq -n --arg repo "$GITHUB_REPOSITORY" --argjson number "$PR_NUMBER" --arg sha "$HEAD_SHA" \
+                  '{repo: $repo, number: $number, sha: $sha}')"

@@ -59,12 +59,16 @@ See [docs/fly-sprites.md](docs/fly-sprites.md) for the details and what was meas
 | Path | What it is |
 |---|---|
 | `skills/flutter-mr-video/` | The skill: the `mrvideo.mjs` command, the Dart templates, the music generator and `SKILL.md` |
-| `server/server.mjs` | The server that runs on the Sprite (port 8080, no dependencies) |
-| `server/status.mjs` | The status page served at the Sprite URL: a doctor for the skill, the connectors and Claude Code |
+| `server/server.mjs` | The entry point of the server that runs on the Sprite (port 8080, no dependencies) |
+| `server/src/` | The server, one small module per job: config, store, runtime, github, shell, flutter, prompt, claude, video, pipeline, worker, http |
+| `server/status/` | The status page served at the Sprite URL: a doctor for the skill, the connectors and Claude Code |
+| `server/test/smoke.mjs` | A smoke test: starts the server on a throwaway folder and checks the routes, the secret and that the public page leaks nothing |
 | `server/bootstrap.sh` | Installs ffmpeg and Flutter on the Sprite |
 | `ci/github-actions.yml` | The workflow to copy into the Flutter repository (tested) |
 | `ci/gitlab-ci.yml` | The same trigger for GitLab CI (reference only, not tested) |
-| `examples/` | Three finished `demo_app.dart` scenarios, one per pattern: plugin fakes, a pure engine, a fake ViewModel |
+| `example/app/` | **The sample Flutter app** (a counter). Pull requests that change it get a demo video |
+| `example/demo_app.dart` | A finished scenario for the sample app, the model Claude reads on the Sprite |
+| `.github/workflows/mr-video.yml` | Runs the automation on this repository, for pull requests that touch `example/app/` |
 | `docs/setup.md` | **Everything from scratch**: accounts, tokens, Sprite, connectors, the CI trigger and the tests |
 | `docs/fly-sprites.md` | What the project uses from Sprites |
 | `docs/security.md` | The security model and its known gaps |
