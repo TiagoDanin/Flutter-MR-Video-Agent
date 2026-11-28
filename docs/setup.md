@@ -39,8 +39,7 @@ tar -czf $env:TEMP\skill.tgz  -C skills flutter-mr-video
 tar -czf $env:TEMP\server.tgz --exclude=test -C server .
 sprite file push -o MYORG -s mr-video -p $env:TEMP\skill.tgz  mr-video:/home/sprite/skill.tgz
 sprite file push -o MYORG -s mr-video -p $env:TEMP\server.tgz mr-video:/home/sprite/server.tgz
-sprite file push -o MYORG -s mr-video -p example\demo_app.dart mr-video:/home/sprite/examples/demo_app.dart
-sprite exec -o MYORG -s mr-video -- bash -c 'cd /home/sprite && mkdir -p skills examples mrvideo && tar -xzf skill.tgz -C skills && tar -xzf server.tgz -C mrvideo && rm skill.tgz server.tgz'
+sprite exec -o MYORG -s mr-video -- bash -c 'cd /home/sprite && mkdir -p skills mrvideo && tar -xzf skill.tgz -C skills && tar -xzf server.tgz -C mrvideo && rm skill.tgz server.tgz'
 ```
 
 Install ffmpeg and Flutter (a long command: keep it in the foreground, because the open connection keeps the Sprite awake):

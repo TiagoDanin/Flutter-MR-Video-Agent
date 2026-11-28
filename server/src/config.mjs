@@ -4,7 +4,7 @@
 //   ~/mrvideo/secret        webhook secret
 //   ~/mrvideo/config.json   { "connectionId", "uploadBase", "allowedRepos": ["owner/name"] }
 //   ~/mrvideo/claude_token  Claude Code token (optional here, the status page reports it)
-//   ~/skills, ~/examples    the skill and the example scenarios
+//   ~/skills                the skill
 //   ~/work                  the code of the pull request being filmed, deleted after each job
 import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { homedir } from "node:os";
