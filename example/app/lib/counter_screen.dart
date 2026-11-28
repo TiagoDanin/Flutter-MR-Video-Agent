@@ -15,7 +15,20 @@ class _CounterScreenState extends State<CounterScreen> {
   int _count = 0;
   int _step = 1;
 
-  void _change(int delta) => setState(() => _count += delta);
+  // Every change since the last reset, newest last, so Undo can take them back one by one.
+  final List<int> _history = [];
+
+  void _change(int delta) => setState(() {
+        _count += delta;
+        _history.add(delta);
+      });
+
+  void _undo() => setState(() => _count -= _history.removeLast());
+
+  void _reset() => setState(() {
+        _count = 0;
+        _history.clear();
+      });
 
   @override
   Widget build(BuildContext context) {
@@ -60,10 +73,14 @@ class _CounterScreenState extends State<CounterScreen> {
               label: Text('Subtract $_step'),
             ),
             const SizedBox(height: 12),
-            TextButton(
-              onPressed: () => setState(() => _count = 0),
-              child: const Text('Reset'),
+            FilledButton.tonalIcon(
+              key: const Key('undo'),
+              onPressed: _history.isEmpty ? null : _undo,
+              icon: const Icon(Icons.undo),
+              label: Text(_history.isEmpty ? 'Undo' : 'Undo (${_history.length})'),
             ),
+            const SizedBox(height: 12),
+            TextButton(onPressed: _reset, child: const Text('Reset')),
           ],
         ),
       ),
