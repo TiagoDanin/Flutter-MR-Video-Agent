@@ -1,6 +1,6 @@
 # Flutter MR Video Agent
 
-<video src="https://github.com/TiagoDanin/Flutter-MR-Video-Agent/raw/main/docs/demo.mp4" controls width="960"></video>
+https://github.com/user-attachments/assets/bf1e4365-a3d0-41b5-afec-8ce838e0ce66
 
 The 60-second demo, and the pull requests it shows: [demo.md](demo.md).
 

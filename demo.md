@@ -2,7 +2,7 @@
 
 A 60-second walkthrough, with narration and English subtitles: someone asks for a review, the pull request opens, a GitHub Action wakes a Fly.io Sprite, the Sprite works through its connectors, and the pull request ends up with a video of the feature.
 
-<video src="https://github.com/TiagoDanin/Flutter-MR-Video-Agent/raw/main/docs/demo.mp4" controls width="960"></video>
+https://github.com/user-attachments/assets/bf1e4365-a3d0-41b5-afec-8ce838e0ce66
 
 If the player does not load, open [`docs/demo.mp4`](docs/demo.mp4) directly.
 
