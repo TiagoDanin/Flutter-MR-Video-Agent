@@ -40,6 +40,7 @@ GitHub Action: one curl, 3 to 5 seconds, then it leaves
   POST /jobs {repo, number, sha}  with X-Webhook-Secret
         |
 Sprite
+  - GitHub connector:  at once, comments "Generating a demo video of this pull request"
   - holds a task so it stays awake, takes a disk checkpoint
   - GitHub connector:  reads the PR, the author, the commits, the diff and the code
   - mrvideo init / meta       finds the logo and the app name, sets the MR number and author
@@ -48,7 +49,8 @@ Sprite
   - ffmpeg                    mixes the soundtrack and the tap sounds
   - up to 3 attempts          a failing test, or an untouched skeleton, goes back to Claude
   - upload connector:         sends the MP4 to GitHub as an attachment
-  - GitHub connector:         creates or edits ONE comment, with the attachment URL on its own line
+  - GitHub connector:         edits that same comment into the video (the attachment URL on its own line),
+                              or into a short failure note
   - deletes the code and the video, releases the task, goes back to sleep
 ```
 

@@ -156,7 +156,7 @@ The workflow is one `curl` with `permissions: {}`. It does not wait for the Spri
 
 ## 7. Open a pull request
 
-Any change to a Flutter screen will do. Open the pull request: the Action finishes in a few seconds, and about a minute and a half later the Sprite comments with the video.
+Any change to a Flutter screen will do. Open the pull request: the Action finishes in a few seconds, the Sprite comments "Generating a demo video of this pull request" right away, and about a minute and a half later it edits that comment into the video.
 
 ## 8. Verify it (the proof commands)
 

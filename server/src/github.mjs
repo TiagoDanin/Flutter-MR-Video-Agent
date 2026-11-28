@@ -71,6 +71,15 @@ async function upsertComment(job, body) {
   else await github(`/repos/${job.repo}/issues/${job.number}/comments`, { ...init, method: "POST" });
 }
 
+// Posted the moment a job starts, so the pull request shows at once that a video is on its way.
+// The same comment is edited into the video (or into the failure note) when the job ends.
+export const postPendingComment = (job) =>
+  upsertComment(job, `**Generating a demo video of this pull request**
+
+This comment is replaced by the video when it is ready.
+
+${MARKER}`);
+
 // The attachment URL alone on its own line is what GitHub turns into a video player.
 export const postVideoComment = (job, summary, url) =>
   upsertComment(job, `**Demo video of this pull request**\n\n${summary}\n\n${url}\n\n${MARKER}`);

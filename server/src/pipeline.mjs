@@ -4,7 +4,7 @@ import { delimiter, join } from "node:path";
 
 import { CLI, WORK } from "./config.mjs";
 import { ensureFlutter, findAppDir } from "./flutter.mjs";
-import { downloadCode, loadPullRequest, postVideoComment, uploadVideo } from "./github.mjs";
+import { downloadCode, loadPullRequest, postPendingComment, postVideoComment, uploadVideo } from "./github.mjs";
 import { checkpoint } from "./runtime.mjs";
 import { sh } from "./shell.mjs";
 import { save } from "./store.mjs";
@@ -18,6 +18,9 @@ export async function runJob(job) {
   const src = join(WORK, job.id, "src");
   const tarball = join(WORK, job.id, "src.tgz");
   mkdirSync(src, { recursive: true });
+
+  step("announce"); // the comment appears at once; a failure here must not stop the job
+  await postPendingComment(job).catch(() => {});
 
   step("checkpoint"); // a disk snapshot before any pull-request code lands on disk
   job.checkpoint = await checkpoint();
