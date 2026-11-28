@@ -76,11 +76,28 @@ The skeleton `templates/demo_app.dart.tmpl` shows where each of these goes. `wai
 6. Look at the frames before delivering: `ffmpeg -i demo_final.mp4 -vf "fps=1/2.5,scale=270:-1,tile=6x2" -frames:v 1 sheet.png`.
 7. Check that there is an audio track and the volume does not clip (`finish` prints `max_volume`).
 
+## When the test fails: fix it yourself
+
+Work from the test output you are given, change only `demo_app.dart`, and do not stop at the first guess. Read the error, name the cause, fix that cause, and check the file against the next likely error before finishing.
+
+| Error in the output | Cause | Fix in `demo_app.dart` |
+|---|---|---|
+| `MissingPluginException(No implementation found for method X on channel Y)` | A plugin the screen uses has no test implementation. The channel name says which one (for example `xyz.luan/audioplayers` is `audioplayers`) | Find the package in `pubspec.yaml`, then fake it in `setUp()`: its platform interface (`<package>_platform_interface`) with a fake that returns empty streams and `Future.value()`, or a mock handler for the channel. For audio, uncomment the fakes in the skeleton. A `listen` or `init` call usually means a second interface (a global one) also needs a fake |
+| The exception is thrown "after the test had completed" | A fake covers only part of the plugin: some call or stream is still unfaked | Fake every interface the package has, not only the first one reported |
+| `LateInitializationError`, `Null check operator`, `Provider not found` | The screen needs an object that the real app provides above it | Mount the screen with that object (a provider, a fake that `implements` the ViewModel) in `buildHome()` or `wrap()` |
+| `No MediaQuery`, `No Directionality`, `No Material widget` | The screen was mounted outside a MaterialApp | Return it from `buildHome()` and pass `builder` and `home` to MaterialApp in `wrap()` |
+| `A RenderFlex overflowed` | The screen is built for another size | Not a failure of the video: leave it, or wrap the content in a `SizedBox` with a phone size |
+| `Bad state: No element`, `Found 0 widgets` | The finder does not match what is on screen | Read the widget code for the real text, key or type. Do not invent labels |
+| Timeout, `pumpAndSettle timed out` | An animation or a timer never ends | Use `director.wait` instead of settling, and fake the periodic service |
+| Square glyphs in the frames | A font is not loaded | See the fonts pitfall below |
+
+If a plugin or service is not in this table, apply the same method: the stack trace names the package, the package's `pubspec.yaml` and its source in `.pub-cache` or `~/.pub-cache` show its platform interface, and a fake that returns empty values is enough because the video never needs the real result.
+
 ## Known pitfalls
 
 - Fonts: the runner loads Roboto and MaterialIcons from the SDK (`$FLUTTER_ROOT/bin/cache/artifacts/material_fonts`) and the fonts declared in the app's `pubspec`. Package fonts and `google_fonts` are not loaded: if squares show up, download the `.ttf` and declare it under `flutter: fonts:` or register it in `setUp()`.
 - `showDialog` opens on the root Navigator. If the stage is placed outside the MaterialApp `builder`, the dialog disappears from the video (the test passes but the viewer sees nothing). Always use `wrap` with `builder` and `home`, and check in the frames that the dialog shows.
-- A plugin with no test implementation throws `MissingPluginException`. Swap the platform for a fake in `setUp()` (for example `audioplayers`: a silent fake of the platform interface).
+- A plugin with no test implementation throws `MissingPluginException`. Swap the platform for a fake in `setUp()` (for example `audioplayers`: a silent fake of the platform interface, shown commented in `templates/demo_app.dart.tmpl`).
 - Real IO (reading a file, loading a translation) hangs on the fake clock. Use `tester.runAsync`.
 - `find.text(...)` can match more than one widget (a title and a menu item). Use `.last` or another finder.
 - A screen that fetches data from the network needs fixed data. No backend.

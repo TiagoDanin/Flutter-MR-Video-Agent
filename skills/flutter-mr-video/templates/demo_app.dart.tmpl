@@ -12,6 +12,26 @@ import "package:flutter_test/flutter_test.dart";
 import "demo_director.dart";
 import "demo_runner.dart";
 
+// Fakes for audioplayers (import package:audioplayers_platform_interface/audioplayers_platform_interface.dart).
+// Uncomment them together with the two lines in setUp() when the app plays sounds.
+// class _FakeAudio extends AudioplayersPlatformInterface {
+//   @override
+//   Stream<AudioEvent> getEventStream(String playerId) => const Stream.empty();
+//   @override
+//   Future<int?> getDuration(String playerId) async => null;
+//   @override
+//   Future<int?> getCurrentPosition(String playerId) async => null;
+//   @override
+//   dynamic noSuchMethod(Invocation invocation) => Future<void>.value();
+// }
+//
+// class _FakeGlobalAudio extends GlobalAudioplayersPlatformInterface {
+//   @override
+//   Stream<GlobalAudioEvent> getGlobalEventStream() => const Stream.empty();
+//   @override
+//   dynamic noSuchMethod(Invocation invocation) => Future<void>.value();
+// }
+
 class AppDemo extends DemoApp {
   // App package: __PACKAGE__
   // Brand colors: replace with the app's theme colors.
@@ -20,6 +40,18 @@ class AppDemo extends DemoApp {
   @override
   Color get brandDark => const Color(0xFF1A237E);
 
+  // Plugins have no implementation in `flutter test` (MissingPluginException).
+  // Swap each one the app uses for a fake here. Patterns that were needed in practice:
+  //
+  //   SharedPreferences.setMockInitialValues({});
+  //
+  //   // audioplayers: silent fakes of both platform interfaces (see the classes below).
+  //   AudioplayersPlatformInterface.instance = _FakeAudio();
+  //   GlobalAudioplayersPlatformInterface.instance = _FakeGlobalAudio();
+  //
+  //   // easy_localization: await EasyLocalization.ensureInitialized();
+  //   // other plugins: a fake that `implements` the platform interface, or a
+  //   // TestDefaultBinaryMessengerBinding mock handler for the MethodChannel.
   @override
   Future<void> setUp() async {}
 
