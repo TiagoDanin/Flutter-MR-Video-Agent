@@ -1,5 +1,9 @@
 # Flutter MR Video Agent
 
+<video src="https://github.com/TiagoDanin/Flutter-MR-Video-Agent/raw/main/docs/demo.mp4" controls width="960"></video>
+
+The 60-second demo, and the pull requests it shows: [demo.md](demo.md).
+
 Open a pull request on a Flutter app. A [Fly.io Sprite](https://fly.io/sprites) wakes up, reads the pull request through **Sprites connectors**, writes a short test scenario with Claude Code, records a vertical demo video of the change, uploads it to GitHub and comments on the pull request, where the video plays inline. Then it deletes everything and goes back to sleep.
 
 - No emulator, no device and no code on the reviewer's machine: the app's real screens are rendered inside `flutter test`, and every frame is piped to ffmpeg.
