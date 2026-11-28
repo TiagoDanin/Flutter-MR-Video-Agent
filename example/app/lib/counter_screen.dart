@@ -35,6 +35,14 @@ class _CounterScreenState extends State<CounterScreen> {
               textAlign: TextAlign.center,
               style: text.displayLarge?.copyWith(fontWeight: FontWeight.w700),
             ),
+            Text(
+              _count.isEven ? 'Even' : 'Odd',
+              key: const Key('parity'),
+              textAlign: TextAlign.center,
+              style: text.titleMedium?.copyWith(
+                color: Theme.of(context).colorScheme.primary,
+              ),
+            ),
             const SizedBox(height: 32),
             Text('Step', textAlign: TextAlign.center, style: text.titleMedium),
             const SizedBox(height: 8),
