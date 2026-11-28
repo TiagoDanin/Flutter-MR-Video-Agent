@@ -10,6 +10,18 @@ Open a pull request on a Flutter app. A [Fly.io Sprite](https://fly.io/sprites) 
 
 Built for [Fly.io Hacksgiving 2026](https://fly.io/hacksgiving/) (23 to 29 November 2026).
 
+## See it working
+
+Three pull requests against the sample app in [`example/app`](example/app) were filmed by the Sprite. Open one and the video is in the comment at the bottom of the conversation:
+
+| Pull request | What it changes |
+|---|---|
+| [#1 Up and down arrow buttons](https://github.com/TiagoDanin/Flutter-MR-Video-Agent/pull/1) | Two arrows beside the count add and subtract the chosen step |
+| [#2 A bigger Add button](https://github.com/TiagoDanin/Flutter-MR-Video-Agent/pull/2) | The Add button gets twice the height, a larger icon and a larger label |
+| [#3 An Undo button](https://github.com/TiagoDanin/Flutter-MR-Video-Agent/pull/3) | Undo takes changes back one at a time and shows how many are left |
+
+Open your own pull request that touches `example/app/` and the same thing happens to it.
+
 ## What the video looks like
 
 1. A first screen with the app logo, the app name, a "WHAT'S NEW" badge, the change title, a summary, "MERGE REQUEST #N" and "Opened by NAME" (whoever opened the pull request, not the app's author).
