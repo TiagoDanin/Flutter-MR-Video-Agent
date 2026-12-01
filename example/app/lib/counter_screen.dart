@@ -33,7 +33,10 @@ class _CounterScreenState extends State<CounterScreen> {
               '$_count',
               key: const Key('count'),
               textAlign: TextAlign.center,
-              style: text.displayLarge?.copyWith(fontWeight: FontWeight.w700),
+              style: text.displayLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: _count < 0 ? Theme.of(context).colorScheme.error : null,
+              ),
             ),
             const SizedBox(height: 32),
             Text('Step', textAlign: TextAlign.center, style: text.titleMedium),
