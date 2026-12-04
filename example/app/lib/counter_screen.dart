@@ -48,7 +48,14 @@ class _CounterScreenState extends State<CounterScreen> {
                   setState(() => _step = selection.first),
             ),
             const SizedBox(height: 24),
+            // The main action is twice as big as the others: double the height, larger icon and label.
             FilledButton.icon(
+              key: const Key('add'),
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(112),
+                textStyle: text.headlineSmall,
+                iconSize: 40,
+              ),
               onPressed: () => _change(_step),
               icon: const Icon(Icons.add),
               label: Text('Add $_step'),
