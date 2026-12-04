@@ -29,11 +29,30 @@ class _CounterScreenState extends State<CounterScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text('Count', textAlign: TextAlign.center, style: text.titleMedium),
-            Text(
-              '$_count',
-              key: const Key('count'),
-              textAlign: TextAlign.center,
-              style: text.displayLarge?.copyWith(fontWeight: FontWeight.w700),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                IconButton.filledTonal(
+                  key: const Key('down'),
+                  onPressed: () => _change(-_step),
+                  icon: const Icon(Icons.arrow_downward),
+                  tooltip: 'Down',
+                ),
+                const SizedBox(width: 16),
+                Text(
+                  '$_count',
+                  key: const Key('count'),
+                  textAlign: TextAlign.center,
+                  style: text.displayLarge?.copyWith(fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(width: 16),
+                IconButton.filledTonal(
+                  key: const Key('up'),
+                  onPressed: () => _change(_step),
+                  icon: const Icon(Icons.arrow_upward),
+                  tooltip: 'Up',
+                ),
+              ],
             ),
             const SizedBox(height: 32),
             Text('Step', textAlign: TextAlign.center, style: text.titleMedium),
